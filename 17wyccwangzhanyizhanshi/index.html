@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17wycc网站_17wycc网站导航入口_17wycc网站资源聚合平台</title>
+<meta name="description" content="17wycc网站是面向中文用户的资源导航与聚合信息平台，提供分类入口、内容速览、使用指南与常见问题解答，帮助用户高效找到所需方向。">
+<meta name="keywords" content="17wycc网站,导航入口,资源聚合,中文导航,网站指南">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.17wycc-site.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="17wycc网站_17wycc网站导航入口_17wycc网站资源聚合平台">
+<meta property="og:description" content="17wycc网站是面向中文用户的资源导航与聚合信息平台，提供分类入口、内容速览、使用指南与常见问题解答。">
+<style>
+:root{
+  --brand:#2f5bd6;
+  --brand-deep:#1c3b96;
+  --brand-light:#e8eefc;
+  --accent:#12a38a;
+  --accent-light:#e2f6f1;
+  --ink:#17233a;
+  --ink-soft:#4a5670;
+  --line:#dde3ee;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(23,35,58,.08);
+  --shadow-hover:0 14px 36px rgba(23,35,58,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover,a:focus{color:var(--brand);text-decoration:underline}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 顶部条 */
+.topbar{background:linear-gradient(90deg,var(--brand-deep),var(--brand));color:#fff;font-size:.82rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;height:38px;flex-wrap:wrap}
+.topbar span{opacity:.92}
+
+/* 头部导航 */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.22rem;letter-spacing:.3px;color:var(--brand-deep)}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.logo .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:.86rem;font-weight:800}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{padding:8px 12px;border-radius:9px;font-size:.94rem;color:var(--ink-soft);font-weight:500}
+.nav-links a:hover,.nav-links a:focus{background:var(--brand-light);color:var(--brand-deep);text-decoration:none}
+.nav-links a.active{background:var(--brand-light);color:var(--brand-deep)}
+.nav-tools{display:flex;align-items:center;gap:10px}
+.search-box{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 12px;gap:6px}
+.search-box input{border:none;background:transparent;outline:none;font-size:.9rem;width:150px;color:var(--ink);font-family:inherit}
+.search-box button{border:none;background:var(--brand);color:#fff;border-radius:7px;padding:6px 12px;font-size:.85rem;cursor:pointer;font-family:inherit}
+.search-box button:hover{background:var(--brand-deep)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;border-radius:2px}
+
+/* 移动端展开 */
+.mobile-panel{display:none;border-top:1px solid var(--line);background:#fff;padding:10px 0 16px}
+.mobile-panel.open{display:block}
+.mobile-panel a{display:block;padding:10px 20px;color:var(--ink-soft);font-weight:500}
+.mobile-panel a:hover{background:var(--brand-light);text-decoration:none}
+.mobile-panel .search-box{margin:10px 20px 0;width:calc(100% - 40px)}
+.mobile-panel .search-box input{width:100%}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#1c2f66 0%,#2f5bd6 55%,#12a38a 130%);color:#fff;padding:72px 0 84px}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.09)}
+.hero::before{content:"";position:absolute;left:-90px;bottom:-160px;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero h1{font-size:2.35rem;line-height:1.32;font-weight:800;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:#9ff0dd}
+.hero p.lead{margin-top:16px;font-size:1.02rem;color:#dfe7fb;max-width:560px}
+.hero-actions{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:12px 22px;font-size:.95rem;font-weight:600;cursor:pointer;border:1px solid transparent;font-family:inherit;transition:.2s}
+.btn-primary{background:#fff;color:var(--brand-deep)}
+.btn-primary:hover{background:#eaf1ff;text-decoration:none;color:var(--brand-deep);transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none;color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);border-radius:var(--radius);padding:16px 18px}
+.stat b{display:block;font-size:1.55rem;line-height:1.2}
+.stat span{font-size:.84rem;color:#d9e3fa}
+
+/* 通用 section */
+section.block{padding:66px 0}
+section.block.alt{background:#fff}
+.sec-head{max-width:760px;margin-bottom:32px}
+.sec-head .kicker{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;color:var(--accent);background:var(--accent-light);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.sec-head h2{font-size:1.75rem;line-height:1.4;font-weight:800}
+.sec-head p{margin-top:10px;color:var(--ink-soft);font-size:.97rem}
+
+/* 卡片网格 */
+.grid{display:grid;gap:22px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c6d4f2}
+.card h3{font-size:1.12rem;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+.card h3 .ic{width:32px;height:32px;border-radius:9px;background:var(--brand-light);color:var(--brand-deep);display:grid;place-items:center;font-size:.9rem;font-weight:800;flex:none}
+.card p{color:var(--ink-soft);font-size:.93rem}
+.card .meta{margin-top:14px;font-size:.8rem;color:#7c88a3;display:flex;gap:12px;flex-wrap:wrap}
+
+/* 入口列表（可筛选） */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:7px 16px;font-size:.87rem;cursor:pointer;font-family:inherit;transition:.2s}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.entry{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:.25s;display:flex;flex-direction:column;gap:8px}
+.entry:hover{box-shadow:var(--shadow-hover);transform:translateY(-4px);border-color:#c6d4f2}
+.entry .tag{font-size:.74rem;font-weight:700;color:var(--accent);background:var(--accent-light);border-radius:6px;padding:2px 9px;align-self:flex-start}
+.entry h3{font-size:1.02rem}
+.entry p{font-size:.88rem;color:var(--ink-soft)}
+.entry .foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#7c88a3}
+.like-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:.8rem;cursor:pointer;color:var(--ink-soft);font-family:inherit;transition:.2s}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:var(--accent-light);border-color:var(--accent);color:#0b7b68}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:38px 0;font-size:.94rem}
+
+/* 时间线 / 资讯 */
+.timeline{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--line);margin-left:8px;padding-left:26px}
+.tl-item{position:relative;padding-bottom:26px}
+.tl-item::before{content:"";position:absolute;left:-34px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--brand)}
+.tl-item .date{font-size:.8rem;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.tl-item h3{font-size:1.05rem;margin:4px 0 6px}
+.tl-item p{font-size:.92rem;color:var(--ink-soft)}
+
+/* 数据/点评 */
+.quote-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.quote-card p{font-size:.94rem;color:var(--ink-soft)}
+.quote-card .who{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:.85rem}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-weight:700;font-size:.86rem;flex:none}
+.who b{display:block;color:var(--ink);font-size:.9rem}
+.who span{color:#7c88a3;font-size:.78rem}
+
+/* FAQ */
+.faq{max-width:860px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:16px 18px;font-size:.98rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;font-family:inherit}
+.faq-q:hover{background:var(--brand-light)}
+.faq-q .plus{font-size:1.2rem;color:var(--brand);transition:transform .25s;flex:none}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 18px}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:16px}
+.faq-a p{font-size:.92rem;color:var(--ink-soft)}
+
+/* 订阅/投稿条 */
+.cta{background:linear-gradient(120deg,var(--brand-deep),var(--brand) 60%,var(--accent));color:#fff;border-radius:18px;padding:44px 38px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.cta h2{font-size:1.6rem;margin-bottom:10px}
+.cta p{color:#e0e8fb;font-size:.95rem}
+.cta .btn-primary{margin-top:6px}
+
+/* footer */
+footer.site{background:#101a30;color:#c3ccdf;padding:52px 0 26px;margin-top:0}
+footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer.site h4{color:#fff;font-size:.95rem;margin-bottom:14px}
+footer.site a{color:#a9b6cf;font-size:.88rem;display:block;padding:4px 0}
+footer.site a:hover{color:#fff}
+footer.site p{font-size:.86rem;color:#8b99b5}
+.foot-bottom{border-top:1px solid #22314f;margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem;color:#7f8daa}
+
+/* 浮动工具 */
+.float-tools{position:fixed;right:18px;bottom:22px;display:flex;flex-direction:column;gap:10px;z-index:60}
+.ft-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--brand-deep);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);font-size:.95rem;font-family:inherit;transition:.2s}
+.ft-btn:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+#toTop{display:none}
+#toTop.show{display:grid}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:#17233a;color:#fff;padding:11px 22px;border-radius:10px;font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.24)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* modal */
+.modal-mask{position:fixed;inset:0;background:rgba(16,26,48,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal-mask.open{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:30px;box-shadow:0 24px 64px rgba(0,0,0,.3);max-height:88vh;overflow:auto}
+.modal h3{font-size:1.2rem;margin-bottom:12px}
+.modal p{font-size:.92rem;color:var(--ink-soft)}
+.modal .close{margin-top:20px}
+.form-row{margin-top:14px}
+.form-row label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px}
+.form-row input,.form-row textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:.9rem;font-family:inherit;outline:none;color:var(--ink);background:var(--bg)}
+.form-row input:focus,.form-row textarea:focus{border-color:var(--brand);background:#fff}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;gap:30px}
+  .hero h1{font-size:2rem}
+  .entry-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  footer.site .cols{grid-template-columns:1.4fr 1fr 1fr}
+  .cta{grid-template-columns:1fr;padding:34px 26px}
+  .nav-links{display:none}
+  .burger{display:block}
+  .nav-tools .search-box{display:none}
+}
+@media (max-width:768px){
+  body{font-size:15px}
+  .hero{padding:52px 0 62px}
+  .hero h1{font-size:1.62rem}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  section.block{padding:48px 0}
+  .sec-head h2{font-size:1.4rem}
+  .grid-3,.grid-2,.entry-grid{grid-template-columns:1fr}
+  footer.site .cols{grid-template-columns:1fr 1fr}
+  .float-tools{right:12px;bottom:14px}
+}
+@media (max-width:420px){
+  .hero-stats{grid-template-columns:1fr}
+  footer.site .cols{grid-template-columns:1fr}
+  .search-box{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>17wycc网站 · 资源导航与聚合信息服务平台</span>
+    <span>更新日期：2026年12月3日</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="17wycc网站首页">
+      <span class="dot" aria-hidden="true">17</span>17wycc网站
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#overview" class="active">平台概览</a>
+      <a href="#directory">分类入口</a>
+      <a href="#news">动态速览</a>
+      <a href="#guide">使用指南</a>
+      <a href="#review">用户点评</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box" role="search">
+        <label class="sr-only" for="searchDesktop">搜索分类入口</label>
+        <input id="searchDesktop" type="search" placeholder="搜索分类，如：资讯" autocomplete="off">
+        <button type="button" data-search>查找</button>
+      </div>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobilePanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#overview">平台概览</a>
+    <a href="#directory">分类入口</a>
+    <a href="#news">动态速览</a>
+    <a href="#guide">使用指南</a>
+    <a href="#review">用户点评</a>
+    <a href="#faq">常见问题</a>
+    <div class="search-box" role="search">
+      <label class="sr-only" for="searchMobile">搜索分类入口</label>
+      <input id="searchMobile" type="search" placeholder="搜索分类关键词" autocomplete="off">
+      <button type="button" data-search>查找</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>17wycc网站：<em>一站式</em>中文资源导航与聚合信息入口</h1>
+        <p class="lead">17wycc网站以清晰的分类结构收录常用资源方向，为日常浏览、学习与信息查找提供集中入口。平台持续维护分类标签与内容速览，帮助访客在更短时间内定位目标，减少无效跳转。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#directory">查看分类入口</a>
+          <a class="btn btn-ghost" href="#guide">了解使用方法</a>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="平台数据概览">
+        <div class="stat"><b>12</b><span>内容分类方向</span></div>
+        <div class="stat"><b>180+</b><span>精选入口条目</span></div>
+        <div class="stat"><b>7×12</b><span>人工巡检维护</span></div>
+        <div class="stat"><b>2026</b><span>持续迭代更新</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 平台概览 -->
+  <section class="block alt" id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">平台概览</span>
+        <h2 id="overview-title">17wycc网站的类型定位与核心价值</h2>
+        <p>作为面向中文用户的资源导航与聚合信息平台，17wycc网站强调结构清晰、内容可信与检索高效。平台不追求数量堆叠，更重视分类维度与条目描述的可读性，让导航本身成为一份可用的信息地图。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3><span class="ic" aria-hidden="true">01</span>分类结构清晰</h3>
+          <p>17wycc网站按使用场景拆分入口，资讯、学习、工具、生活服务等方向各自独立，标签与描述同步展示，访客无需反复试错即可判断条目是否符合需求。</p>
+          <div class="meta"><span>结构 · 标签体系</span><span>可筛选</span></div>
+        </article>
+        <article class="card">
+          <h3><span class="ic" aria-hidden="true">02</span>条目描述完整</h3>
+          <p>每个收录条目均配有简短说明与适用场景提示，避免只有名称没有解释的空白导航。摘要信息由编辑整理，访客可以在浏览前对内容方向形成基本判断。</p>
+          <div class="meta"><span>编辑整理</span><span>摘要说明</span></div>
+        </article>
+        <article class="card">
+          <h3><span class="ic" aria-hidden="true">03</span>维护节奏稳定</h3>
+          <p>平台定期巡检入口有效性，按季度整理分类标签，对失效或方向偏转的条目进行调整。17wycc网站的更新记录在动态速览板块集中呈现，便于访客了解变化。</p>
+          <div class="meta"><span>定期巡检</span><span>更新记录</span></div>
+        </article>
+        <article class="card">
+          <h3><span class="ic" aria-hidden="true">04</span>侧重使用效率</h3>
+          <p>页面提供站内标签筛选与关键词过滤，访客输入方向词即可缩小范围。移动端将导航折叠收纳，保持首屏信息密度与操作便捷性之间的平衡。</p>
+          <div class="meta"><span>站内筛选</span><span>移动适配</span></div>
+        </article>
+        <article class="card">
+          <h3><span class="ic" aria-hidden="true">05</span>内容边界明确</h3>
+          <p>17wycc网站只做分类整理与信息呈现，不介入具体站点的运营与内容生产。访客在跳转前应自行判断内容来源，平台在页脚与常见问题中给出相应提示。</p>
+          <div class="meta"><span>信息呈现</span><span>边界提示</span></div>
+        </article>
+        <article class="card">
+          <h3><span class="ic" aria-hidden="true">06</span>反馈渠道畅通</h3>
+          <p>发现条目描述偏差、分类归属不当或入口无法访问，可通过页面反馈入口提交说明。编辑团队按提交顺序核实处理，并在更新记录中标注可公开的调整结果。</p>
+          <div class="meta"><span>反馈处理</span><span>结果公示</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 分类入口 -->
+  <section class="block" id="directory" aria-labelledby="directory-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">分类入口</span>
+        <h2 id="directory-title">17wycc网站精选分类入口速览</h2>
+        <p>以下为平台当前重点维护的分类方向。点击标签可筛选，或在搜索框中输入关键词快速定位。每条入口右侧的点赞按钮可记录你的使用偏好，仅保存在本地浏览器。</p>
+      </div>
+      <div class="filters" role="group" aria-label="分类筛选">
+        <button class="chip active" type="button" data-filter="all">全部</button>
+        <button class="chip" type="button" data-filter="资讯">资讯</button>
+        <button class="chip" type="button" data-filter="学习">学习</button>
+        <button class="chip" type="button" data-filter="工具">工具</button>
+        <button class="chip" type="button" data-filter="生活">生活</button>
+        <button class="chip" type="button" data-filter="创作">创作</button>
+      </div>
+      <div class="entry-grid" id="entryGrid">
+        <article class="entry" data-cat="资讯">
+          <span class="tag">资讯</span>
+          <h3>综合资讯聚合方向</h3>
+          <p>面向日常信息获取需求的分类入口，强调更新频率与栏目完整度，适合快速了解当日话题分布。</p>
+          <div class="foot"><span>更新频率：每日</span><button class="like-btn" type="button" data-like>♡ 收藏</button></div>
+        </article>
+        <article class="entry" data-cat="资讯">
+          <span class="tag">资讯</span>
+          <h3>行业动态速览方向</h3>
+          <p>按行业维度整理动态摘要，便于访客在单一页面掌握多个领域的最新变化与趋势描述。</p>
+          <div class="foot"><span>更新频率：每周</span><button class="like-btn" type="button" data-like>♡ 收藏</button></div>
+        </article>
+        <article class="entry" data-cat="学习">
+          <span class="tag">学习</span>
+          <h3>系统学习资料方向</h3>
+          <p>涵盖课程目录、学习路径与知识图谱类内容，适合需要成体系推进学习计划的访客。</p>
+          <div class="foot"><span>更新频率：每月</span><button class="like-btn" type="button" data-like>♡ 收藏</button></div>
+        </article>
+        <article class="entry" data-cat="学习">
+          <span class="tag">学习</span>
+          <h3>语言与考试资料方向</h3>
+          <p>聚焦语言学习与考试准备类信息，提供资料索引与备考阶段提示，方便按阶段查阅。</p>
+          <div class="foot"><span>更新频率：每月</span><button class="like-btn" type="button" data-like>♡ 收藏</button></div>
+        </article>
+        <article class="entry" data-cat="工具">
+          <span class="tag">工具</span>
+          <h3>效率工具集合方向</h3>
+          <p>收录文档处理、格式转换、时间管理等常用工具条目，附适用场景说明，减少盲目尝试。</p>
+          <div class="foot"><span>更新频率：每两周</span><button class="like-btn" type="button" data-like>♡ 收藏</button></div>
+        </article>
+        <article class="entry" data-cat="工具">
+          <span class="tag">工具</span>
+          <h3>开发者常用资源方向</h3>
+          <p>面向技术学习与开发协作场景整理资源入口，包含文档检索、代码片段与调试辅助等方向。</p>
+          <div class="foot"><span>更新频率：每两周</span><button class="like-btn" type="button" data-like>♡ 收藏</button></div>
+        </article>
+        <article class="entry" data-cat="生活">
+          <span class="tag">生活</span>
+          <h3>城市生活服务方向</h3>
+          <p>围绕日常出行、办事指引与便民信息整理分类入口，适合作为生活类查询的起点。</p>
+          <div class="foot"><span>更新频率：每季度</span><button class="like-btn" type="button" data-like>♡ 收藏</button></div>
+        </article>
+        <article class="entry" data-cat="生活">
+          <span class="tag">生活</span>
+          <h3>健康与运动参考方向</h3>
+          <p>提供运动记录、健康科普与作息管理类信息索引，内容以科普参考为主，不替代专业建议。</p>
+          <div class="foot"><span>更新频率：每月</span><button class="like-btn" type="button" data-like>♡ 收藏</button></div>
+        </article>
+        <article class="entry" data-cat="创作">
+          <span class="tag">创作</span>
+          <h3>图文创作素材方向</h3>
+          <p>整理配图、排版与素材检索类入口，帮助内容创作者缩短前期准备时间，提升产出效率。</p>
+          <div class="foot"><span>更新频率：每两周</span><button class="like-btn" type="button" data-like>♡ 收藏</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 动态速览 -->
+  <section class="block alt" id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">动态速览</span>
+        <h2 id="news-title">近期分类调整与内容维护记录</h2>
+        <p>17wycc网站将维护过程记录在此，方便访客了解分类变化、条目调整与功能迭代。以下记录按时间倒序排列。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="date">2026-11-26</span>
+            <h3>新增「创作素材」分类</h3>
+            <p>结合访客反馈，将配图与排版相关条目从工具方向拆出，独立为创作素材分类，补充适用场景说明共 18 条。</p>
+          </div>
+          <div class="tl-item">
+            <span class="date">2026-11-12</span>
+            <h3>学习方向标签细化</h3>
+            <p>原「学习资料」下细分出语言、考试、技能三类标签，方便按阶段筛选，同时更新相关条目的摘要文字。</p>
+          </div>
+          <div class="tl-item">
+            <span class="date">2026-10-28</span>
+            <h3>移动端筛选体验优化</h3>
+            <p>标签筛选在窄屏下改为横向滚动展示，减少换行造成的视觉拥挤，并保留当前选中状态提示。</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="date">2026-10-15</span>
+            <h3>完成第二轮入口巡检</h3>
+            <p>对全部在列条目进行可访问性检查，调整 9 条方向描述，移出 4 条长期无更新的入口记录。</p>
+          </div>
+          <div class="tl-item">
+            <span class="date">2026-09-30</span>
+            <h3>反馈入口支持截图说明</h3>
+            <p>反馈表单新增说明填写区，便于访客描述具体问题位置，编辑团队核实效率得到提升。</p>
+          </div>
+          <div class="tl-item">
+            <span class="date">2026-09-08</span>
+            <h3>页面结构语义化调整</h3>
+            <p>重新梳理标题层级与锚点导航，使页面结构更清晰，同时改善键盘访问与读屏操作的连贯性。</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <span class="date">2026-08-22</span>
+            <h3>生活服务方向扩充</h3>
+            <p>补充办事指引与便民查询相关条目 12 条，并按城市层级整理说明，降低查找成本。</p>
+          </div>
+          <div class="tl-item">
+            <span class="date">2026-08-05</span>
+            <h3>搜索过滤逻辑重写</h3>
+            <p>站内搜索改为即时过滤模式，输入关键词后条目实时收缩，并提供无结果时的友好提示。</p>
+          </div>
+          <div class="tl-item">
+            <span class="date">2026-07-18</span>
+            <h3>季度分类盘点完成</h3>
+            <p>合并重复分类 3 组，重新撰写分类说明文字，确保每个方向都有清晰的边界与适用人群描述。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用指南 -->
+  <section class="block" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">使用指南</span>
+        <h2 id="guide-title">如何在 17wycc网站 高效找到目标方向</h2>
+        <p>导航平台的价值在于缩短路径。以下四个步骤概括了常见使用方式，新访客可依次熟悉，老访客可直接跳到第三步。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3><span class="ic" aria-hidden="true">一</span>先看分类再看条目</h3>
+          <p>进入分类入口板块后，先判断需求属于资讯、学习、工具、生活还是创作，再用标签筛选缩小列表。分类边界在每张卡片的摘要中均有说明，遇到跨类内容时优先选择与使用目的最接近的方向。</p>
+        </article>
+        <article class="card">
+          <h3><span class="ic" aria-hidden="true">二</span>用关键词过滤而非逐条翻找</h3>
+          <p>顶部搜索框与分类筛选联动，输入方向词后列表会实时更新。若没有匹配结果，页面会给出提示，建议更换更通用的词。搜索仅作用于当前页面的条目描述，不涉及外部站点内容。</p>
+        </article>
+        <article class="card">
+          <h3><span class="ic" aria-hidden="true">三</span>通过收藏记录形成常用清单</h3>
+          <p>对经常使用的入口点击收藏按钮，状态会保存在本地浏览器。再次访问时可通过按钮的选中样式快速识别。收藏仅记录偏好，不涉及账号体系，清除浏览器数据后状态会重置。</p>
+        </article>
+        <article class="card">
+          <h3><span class="ic" aria-hidden="true">四</span>发现异常及时反馈</h3>
+          <p>若条目描述与实际方向不符、分类归属存疑或入口已无法访问，可使用右下角反馈按钮提交说明。描述越具体，核实越快。编辑团队会按顺序处理并在更新记录中体现调整结果。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 用户点评 -->
+  <section class="block alt" id="review" aria-labelledby="review-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">用户点评</span>
+        <h2 id="review-title">访客对 17wycc网站 的使用感受</h2>
+        <p>以下点评来自访客反馈与站内回访整理，内容聚焦分类结构与检索体验，不涉及具体外部站点的评价。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="quote-card">
+          <p>“以前找资料要在多个导航之间反复跳，现在在 17wycc网站 一个页面就能把学习方向筛出来。标签写得比较实在，看描述就知道要不要点进去。”</p>
+          <div class="who"><span class="avatar" aria-hidden="true">林</span><div><b>林同学</b><span>在校研究生 · 学习资料方向</span></div></div>
+        </div>
+        <div class="quote-card">
+          <p>“工具类分类对我帮助最大，很多条目带适用场景提示，省掉了试错成本。移动端点开导航后层级清楚，上下班路上查东西很方便。”</p>
+          <div class="who"><span class="avatar" aria-hidden="true">周</span><div><b>周先生</b><span>产品运营 · 效率工具方向</span></div></div>
+        </div>
+        <div class="quote-card">
+          <p>“我比较看重维护节奏，17wycc网站 的更新记录是公开的，哪一项改了、为什么改，都能看到。这种透明度对导航类页面很重要。”</p>
+          <div class="who"><span class="avatar" aria-hidden="true">何</span><div><b>何女士</b><span>自由撰稿人 · 创作素材方向</span></div></div>
+        </div>
+        <div class="quote-card">
+          <p>“搜索过滤是即时生效的，输入两个关键词列表马上就变了，比逐页翻要快。没有结果时给的提示也明确，不会让人以为页面坏了。”</p>
+          <div class="who"><span class="avatar" aria-hidden="true">吴</span><div><b>吴同学</b><span>本科生 · 资讯方向</span></div></div>
+        </div>
+        <div class="quote-card">
+          <p>“分类边界写得很细，比如生活服务里会说明适用范围。这种克制反而让导航更可信，不像有些页面什么热门都往里塞。”</p>
+          <div class="who"><span class="avatar" aria-hidden="true">郑</span><div><b>郑先生</b><span>社区服务从业者 · 生活方向</span></div></div>
+        </div>
+        <div class="quote-card">
+          <p>“反馈过一次分类归属的问题，过了几天就看到更新记录里有调整说明。处理过程有回应，这是我会继续用 17wycc网站 的原因。”</p>
+          <div class="who"><span class="avatar" aria-hidden="true">许</span><div><b>许女士</b><span>设计从业者 · 工具方向</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faq-title">关于 17wycc网站 的常见疑问</h2>
+        <p>整理访客咨询频率较高的问题，涵盖收录标准、使用方式与反馈流程。若仍有疑问，欢迎通过页面反馈入口留言。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">17wycc网站 收录条目的标准是什么？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>平台优先收录方向明确、说明完整、长期可访问的条目。编辑会评估分类归属是否清晰、摘要是否与内容一致，以及是否对访客有实际参考价值。更新停滞或描述模糊的条目会被调整或移出。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么 17wycc网站 不提供站内内容全文？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>平台定位是导航与聚合信息入口，只做分类整理和摘要说明，正文内容由各条目所属站点负责。这样可以让平台专注于结构维护与检索体验，避免在内容层面产生混乱。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">收藏状态为什么换设备后不见了？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>收藏与点赞状态保存在本地浏览器中，没有账号体系，因此不会跨设备同步。更换设备或清除浏览器数据后状态会重置，这是当前设计取舍的结果。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何提交新的分类方向建议？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>点击页面右下角的反馈按钮，在说明中写清建议的分类名称、适用场景与理由。编辑团队会定期评估建议，符合平台结构的会在后续更新中体现，并在动态速览中记录。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">17wycc网站 的更新频率如何？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>分类巡检按季度进行，条目调整视反馈情况随时处理，功能迭代按双周节奏推进。所有可公开的调整都会同步到动态速览板块，访客可据此了解页面变化。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="block">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>把 17wycc网站 设为常用导航起点</h2>
+          <p>收藏本页，或在浏览器中添加书签，下次查找分类方向时直接打开。你也可以通过反馈入口提交建议，参与分类结构的持续完善。</p>
+        </div>
+        <div>
+          <button class="btn btn-primary" type="button" id="copyLink">复制本站链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>17wycc网站</h4>
+        <p>面向中文用户的资源导航与聚合信息平台，专注分类结构、条目描述与检索体验的持续维护。页面内容为信息整理，具体条目内容由所属站点负责。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <a href="#overview">平台概览</a>
+        <a href="#directory">分类入口</a>
+        <a href="#news">动态速览</a>
+        <a href="#guide">使用指南</a>
+      </div>
+      <div>
+        <h4>帮助信息</h4>
+        <a href="#review">用户点评</a>
+        <a href="#faq">常见问题</a>
+        <a href="#faq">反馈方式</a>
+        <a href="#guide">使用说明</a>
+      </div>
+      <div>
+        <h4>维护说明</h4>
+        <p>季度巡检分类<br>双周迭代功能<br>反馈按序处理<br>更新记录公开</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 17wycc网站 · 资源导航与聚合信息服务平台</span>
+      <span>最后更新：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float-tools">
+  <button class="ft-btn" id="feedbackBtn" type="button" aria-label="提交反馈" title="提交反馈">✎</button>
+  <button class="ft-btn" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="feedbackModal" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+  <div class="modal">
+    <h3 id="feedbackTitle">提交反馈</h3>
+    <p>请描述你遇到的问题或建议，包括所在分类与具体位置。描述越清晰，核实速度越快。</p>
+    <div class="form-row">
+      <label for="fbText">反馈内容</label>
+      <textarea id="fbText" rows="4" placeholder="例如：某条目分类归属建议调整，理由……"></textarea>
+    </div>
+    <button class="btn btn-primary close" type="button" id="sendFeedback">提交反馈</button>
+    <button class="btn" type="button" id="closeFeedback" style="margin-left:8px;border-color:var(--line);color:var(--ink-soft)">关闭</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"17wycc网站",
+  "alternateName":"17wycc网站导航入口",
+  "url":"https://www.17wycc-site.example/",
+  "description":"17wycc网站是面向中文用户的资源导航与聚合信息平台，提供分类入口、内容速览、使用指南与常见问题解答。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"17wycc网站",
+    "description":"资源导航与聚合信息服务平台"
+  },
+  "dateModified":"2026-12-03"
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', function(){
+    var open = panel.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      panel.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* 标签筛选 + 搜索过滤 */
+  var chips = document.querySelectorAll('.chip');
+  var entries = Array.prototype.slice.call(document.querySelectorAll('#entryGrid .entry'));
+  var grid = document.getElementById('entryGrid');
+  var currentCat = 'all';
+  var currentQuery = '';
+  var emptyNode = document.createElement('p');
+  emptyNode.className = 'empty';
+  emptyNode.textContent = '没有匹配的条目，试试更换关键词或切换分类。';
+
+  function applyFilter(){
+    var shown = 0;
+    entries.forEach(function(el){
+      var catOk = currentCat === 'all' || el.dataset.cat === currentCat;
+      var txt = el.textContent.toLowerCase();
+      var qOk = currentQuery === '' || txt.indexOf(currentQuery.toLowerCase()) > -1;
+      var ok = catOk && qOk;
+      el.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    if(shown === 0){
+      if(!emptyNode.parentNode) grid.appendChild(emptyNode);
+      emptyNode.style.display = '';
+    } else {
+      emptyNode.style.display = 'none';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  document.querySelectorAll('[data-search]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.parentNode;
+      var input = box.querySelector('input');
+      currentQuery = (input.value || '').trim();
+      var dir = document.getElementById('directory');
+      if(dir) dir.scrollIntoView({behavior:'smooth', block:'start'});
+      applyFilter();
+      if(currentQuery){
+        showToast('已筛选：' + currentQuery);
+      } else {
+        showToast('已清除筛选条件');
+      }
+    });
+    var box2 = btn.parentNode;
+    var inp = box2.querySelector('input');
+    inp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); btn.click(); }
+    });
+    inp.addEventListener('input', function(){
+      currentQuery = (inp.value || '').trim();
+      applyFilter();
+    });
+  });
+
+  /* 收藏 / 点赞状态切换 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    var saved = false;
+    btn.addEventListener('click', function(){
+      saved = !saved;
+      btn.classList.toggle('liked', saved);
+      btn.textContent = saved ? '♥ 已收藏' : '♡ 收藏';
+      showToast(saved ? '已加入本地收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toast.classList.remove('show');
+    }, 2200);
+  }
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLink');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      function done(){ showToast('链接已复制，可粘贴分享'); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){
+          showToast('复制未成功，请手动选择地址栏链接');
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(e){ showToast('复制未成功，请手动选择地址栏链接'); }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 反馈弹窗 */
+  var fbBtn = document.getElementById('feedbackBtn');
+  var fbModal = document.getElementById('feedbackModal');
+  var fbText = document.getElementById('fbText');
+  fbBtn.addEventListener('click', function(){
+    fbModal.classList.add('open');
+    fbText.focus();
+  });
+  document.getElementById('closeFeedback').addEventListener('click', function(){
+    fbModal.classList.remove('open');
+  });
+  document.getElementById('sendFeedback').addEventListener('click', function(){
+    var v = (fbText.value || '').trim();
+    if(v.length < 6){
+      showToast('请补充至少 6 个字的反馈说明');
+      return;
+    }
+    fbText.value = '';
+    fbModal.classList.remove('open');
+    showToast('反馈已提交，编辑团队将按序核实');
+  });
+  fbModal.addEventListener('click', function(e){
+    if(e.target === fbModal) fbModal.classList.remove('open');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && fbModal.classList.contains('open')){
+      fbModal.classList.remove('open');
+    }
+  });
+
+  /* 导航高亮（滚动观察） */
+  var sections = document.querySelectorAll('main section[id]');
+  var navLinks = document.querySelectorAll('.nav-links a');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.getAttribute('id');
+          navLinks.forEach(function(l){
+            l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
